@@ -9,12 +9,80 @@
 .donate-hero{background:var(--green-dark);color:var(--white);padding:5rem 2rem;text-align:center}
 .donate-hero h1{font-family:"EB Garamond",serif;font-size:clamp(2rem,4vw,3rem);font-weight:500;margin-bottom:1rem}
 .donate-hero p{color:rgba(255,255,255,.8);max-width:580px;margin:0 auto 2rem}
-.adopt-card{border:1px solid var(--border);border-radius:4px;overflow:hidden;background:var(--white);transition:box-shadow .2s,transform .2s}
-.adopt-card:hover{box-shadow:0 6px 24px rgba(26,107,53,.12);transform:translateY(-2px)}
-.adopt-img{width:100%;height:180px;background:var(--green-pale);display:flex;align-items:center;justify-content:center;font-size:3.5rem}
-.adopt-body{padding:1.5rem}
-.adopt-body h3{margin-bottom:.25rem}
+/* Adopt-a-hyena cards */
+.adopt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:2rem}
+@media(max-width:960px){.adopt-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.adopt-grid{grid-template-columns:1fr}}
+.adopt-card{display:flex;flex-direction:column;text-align:left;font:inherit;color:inherit;cursor:pointer;padding:0;border:1px solid var(--border);border-radius:4px;overflow:hidden;background:var(--white);transition:box-shadow .2s,transform .2s}
+.adopt-card:hover,.adopt-card:focus-visible{box-shadow:0 6px 24px rgba(26,107,53,.14);transform:translateY(-3px)}
+.adopt-card:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.adopt-card img{width:100%;height:240px;object-fit:cover;display:block;background:var(--green-pale)}
+.adopt-body{padding:1.5rem;display:flex;flex-direction:column;flex:1}
+.adopt-body .clan-badge{align-self:flex-start}
+.adopt-body h3{font-size:1.6rem;margin-bottom:.35rem}
+.adopt-facts{list-style:none;margin:.25rem 0 1rem;font-size:.88rem;color:var(--text-muted)}
+.adopt-facts li{padding:.2rem 0}
+.adopt-facts strong{color:var(--green-dark);font-weight:500}
+.adopt-more{margin-top:auto;font-size:.82rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--green)}
+.adopt-bio{display:none}
+/* Popup */
+.adopt-dialog{margin:auto;border:none;border-radius:6px;padding:0;max-width:640px;width:calc(100% - 2rem);max-height:calc(100vh - 2rem);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.adopt-dialog::backdrop{background:rgba(14,61,30,.6)}
+.adopt-dialog img{width:100%;height:300px;object-fit:cover;display:block}
+.adopt-dialog .dlg-body{padding:2rem}
+.adopt-dialog h3{font-size:2rem;margin-bottom:.35rem}
+.adopt-dialog .adopt-bio{display:block}
+.adopt-dialog .adopt-bio p{color:var(--text)}
+.adopt-dialog .adopt-bio a{color:var(--green);font-weight:500}
+.dlg-close{position:absolute;top:.75rem;right:.75rem;width:2.4rem;height:2.4rem;border-radius:50%;border:none;background:rgba(255,255,255,.92);color:var(--green-dark);font-size:1.5rem;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.dlg-close:hover{background:var(--white)}
+.painting-dialog{max-width:760px}
+.painting-dialog img{height:auto;max-height:70vh;object-fit:contain;background:#111}
+.painting-dialog .dlg-body{padding:1.25rem 1.75rem}
+.painting-caption{font-size:.9rem;color:var(--text-muted);margin:0}
+.clan-adopt .painting-link{color:#8fd1a3;text-decoration:underline;text-underline-offset:2px}
+.clan-adopt .painting-link:hover{color:var(--white)}
+/* Adopt a clan */
+.clan-adopt{display:grid;grid-template-columns:1.1fr 1fr;margin-top:3.5rem;border-radius:4px;overflow:hidden;background:var(--green-dark);color:var(--white)}
+.clan-adopt img{width:100%;height:100%;min-height:320px;object-fit:cover;object-position:right center;display:block}
+.clan-adopt .clan-body{padding:2.5rem}
+.clan-adopt .section-label{color:#8fd1a3}
+.clan-adopt h3{color:var(--white);font-size:2rem}
+.clan-adopt p{color:rgba(255,255,255,.82)}
+.clan-adopt .impact-list li{color:rgba(255,255,255,.82)}
+.clan-adopt .impact-list li::before{color:#8fd1a3}
+.clan-adopt .impact-list{margin:.25rem 0 1.5rem}
+.clan-adopt .impact-list li{font-size:.92rem}
+.clan-adopt .impact-list strong{color:var(--white);font-weight:500}
+.clan-price{display:flex;align-items:baseline;gap:.75rem;flex-wrap:wrap;margin:1.25rem 0 1rem;padding-top:1.25rem;border-top:1px solid rgba(255,255,255,.15)}
+.clan-price strong{font-family:"EB Garamond",serif;font-size:2.6rem;font-weight:500;line-height:1;color:var(--white)}
+.clan-price span{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:#8fd1a3;font-weight:600}
+.clan-adopt .clan-perks-heading{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--white);font-weight:600;margin-bottom:.25rem}
+@media(max-width:800px){.clan-adopt{grid-template-columns:1fr}.clan-adopt img{min-height:220px;height:220px}}
 .clan-badge{display:inline-block;background:var(--green-pale);color:var(--green);font-size:.75rem;padding:.2rem .6rem;border-radius:2px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.75rem}
+/* Adoption terms */
+.adopt-terms{display:grid;grid-template-columns:auto 1fr;gap:2.5rem;align-items:center;background:var(--white);border-left:4px solid var(--green);border-radius:4px;padding:1.75rem 2rem;margin-top:2rem}
+.terms-price{text-align:center;padding-right:2.5rem;border-right:1px solid var(--border)}
+.terms-price strong{display:block;font-family:"EB Garamond",serif;font-size:3.2rem;font-weight:500;line-height:1;color:var(--green-dark)}
+.terms-price span{display:block;margin-top:.4rem;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--green);font-weight:600}
+.terms-heading{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--green-dark);font-weight:600;margin-bottom:.25rem}
+.adopt-terms .impact-list{margin:0}
+.adopt-terms .impact-list li{font-size:.92rem;color:var(--text)}
+.adopt-terms .impact-list strong{font-weight:500;color:var(--green-dark)}
+@media(max-width:700px){.adopt-terms{grid-template-columns:1fr;gap:1.25rem;padding:1.5rem}.terms-price{padding:0 0 1.25rem;border-right:none;border-bottom:1px solid var(--border)}}
+.dlg-price{font-size:.82rem;color:var(--text-muted)}
+.terms-note{font-size:.8rem;font-style:italic;color:var(--text-muted);margin:.75rem 0 0}
+.clan-adopt .terms-note{color:rgba(255,255,255,.65);margin:-.75rem 0 1.5rem}
+.paypal-note{font-size:.8rem;color:var(--text-muted);margin:.75rem 0 0}
+.clan-adopt .paypal-note{color:rgba(255,255,255,.65)}
+.clan-select-label{display:block;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--white);font-weight:600;margin-bottom:.4rem}
+.clan-adopt [hidden]{display:none}
+.clan-checkout{display:flex;gap:.75rem;flex-wrap:wrap;align-items:stretch}
+#clan-select{font:inherit;font-size:.9rem;padding:.7rem 1rem;border-radius:2px;border:1.5px solid rgba(255,255,255,.4);background:var(--white);color:var(--green-dark);min-width:200px;flex:1}
+#clan-select.needs-choice{border-color:#f2c94c;box-shadow:0 0 0 3px rgba(242,201,76,.35)}
+.tax-note{margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--border)}
+.tax-note p{font-size:.82rem;color:var(--text-muted);margin-bottom:.4rem}
+.tax-note .tax-heading{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--green-dark)}
 .adopt-price{font-size:1.5rem;font-family:"EB Garamond",serif;font-weight:500;color:var(--green-dark);margin:.75rem 0}
 .adopt-price span{font-size:.85rem;color:var(--text-muted);font-family:"Jost",sans-serif;font-weight:400}
 .impact-list{list-style:none;margin:1rem 0}
@@ -24,11 +92,6 @@
 .campaign-meta div{display:flex;flex-direction:column}
 .campaign-meta strong{font-family:"EB Garamond",serif;font-size:1.6rem;color:var(--green-dark);line-height:1.1}
 .campaign-meta span{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted)}
-.soon-badge{display:inline-block;vertical-align:middle;background:var(--green-pale);color:var(--green);font-size:.7rem;padding:.25rem .7rem;border-radius:2px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-left:.75rem}
-.coming-soon-panel{background:var(--green-pale);border:1px dashed var(--green);border-radius:4px;padding:2.5rem 2rem;text-align:center;max-width:720px;margin-top:1rem}
-.coming-soon-panel p{color:var(--green-dark)}
-.coming-soon-panel a{color:var(--green);font-weight:600;text-decoration:none}
-.coming-soon-panel a:hover{text-decoration:underline}
 </style>
 </head>
 <body>
@@ -55,10 +118,208 @@
   </div>
 </section>
 
-<section class="bg-pale" id="waffles">
+<section class="bg-pale" id="adopt">
+  <div class="section-inner">
+    <p class="section-label">Adopt a Hyena</p>
+    <h2>Meet the Queens of the Mara</h2>
+    <div class="divider"></div>
+    <p>Spotted hyena clans are led by females, and at the top of every clan sits one alpha female. Adopt one of the matriarchs of our six study clans and help fund the long-term monitoring that follows her, her offspring, and her clan. Click a card to read her story.</p>
+
+    <!-- ADOPTION TERMS -->
+    <div class="adopt-terms">
+      <div class="terms-price">
+        <strong>$50</strong>
+        <span>per hyena &middot; 1-year adoption</span>
+      </div>
+      <div class="terms-perks">
+        <p class="terms-heading">Your adoption includes</p>
+        <ul class="impact-list">
+          <li><strong>A personalized digital adoption certificate</strong></li>
+          <li><strong>An introduction to your hyena</strong> </li>
+          <li><strong>Quarterly updates</strong> on your hyena&#8217;s activities</li>
+          <li><strong>An end-of-year stats card</strong> for your hyena</li>
+        </ul>
+        <p class="terms-note">Quarterly updates arrive a month or two after the end of each quarter to allow for data processing. You will receive four updates. If your hyena dies or disappears during the adoption year, your adoption transfers to her next of kin.</p>
+      </div>
+    </div>
+
+    <!--
+      HOW TO EDIT A HYENA CARD
+      Each card is one <button class="adopt-card">. Inside it:
+        - img src/alt: her photo (cropped to fill; ~4:3 landscape works best)
+        - .clan-badge: clan name
+        - h3: her name
+        - .adopt-facts: short facts shown on the front of the card
+        - .adopt-bio: the longer story shown in the popup when the card is clicked
+    -->
+    <div class="adopt-grid">
+
+      <!-- HYENA 1 -->
+      <button type="button" class="adopt-card">
+        <img src="img/adopt/octo.jpg" alt="Photo of Octopus">
+        <div class="adopt-body">
+          <span class="clan-badge">Talek West Clan</span>
+          <h3>Octopus (OCTO)</h3>
+          <ul class="adopt-facts">
+            <li><strong>Born:</strong> 2021 </li>
+            <li><strong>Alpha since:</strong> Summer 2026 </li>
+            <li><strong>Known for:</strong> her strong alliance with her sisters </li>
+          </ul>
+          <span class="adopt-more">Read her story &rarr;</span>
+        </div>
+        <div class="adopt-bio">
+          <p><strong>Octopus</strong> is proof that you don't always have to wait your turn. In the summer of 2026, she rocketed from 25th place in Talek West's hierarchy all the way to the top, taking the throne from the previous matriarch, <strong>Joule</strong>. <strong>Joule</strong> is still in the clan but now acts submissively toward <strong>Octopus</strong>, a strong sign that this was a coup. <strong>Octopus</strong> didn't do it alone. She rules alongside her sisters <strong>Medusa</strong> and <strong>Lobster</strong>, and she's a firm believer in sisterhood, with a soft spot for her older sister <strong>Medusa</strong> and <strong>Medusa</strong>'s offspring, especially <strong>Sandusky River</strong>.</p>
+          <p>Sisterhood has its limits, though: we once caught <strong>Lobster</strong> biting <strong>Octopus</strong> for stealing her food, and <strong>Octopus</strong> just continued munching away. Young and fun, she likes to snack on baby topi and thomson's gazelles. <strong>Octopus</strong>'s cubs are named after cephalopods: <strong>Common Cuttlefish</strong> (born in 2025) and <strong>Myopsida</strong> (born in 2026).</p>
+        </div>
+      </button>
+
+      <!-- HYENA 2 -->
+      <button type="button" class="adopt-card">
+        <img src="img/adopt/bind.jpg" alt="Photo of Bindi">
+        <div class="adopt-body">
+          <span class="clan-badge">KCM North Clan</span>
+          <h3>Bindi (BIND)</h3>
+          <ul class="adopt-facts">
+            <li><strong>Born:</strong> 2015</li>
+            <li><strong>Alpha since:</strong> 2022/2023</li>
+            <li><strong>Known for:</strong> hunting adult topis by herself</li>
+          </ul>
+          <span class="adopt-more">Read her story &rarr;</span>
+        </div>
+        <div class="adopt-bio">
+          <p><strong>Bindi</strong> is easy to pick out in KCM North thanks to the bump on her nose. She took over the clan from her aunt, the previous matriarch. Because the pandemic interrupted our fieldwork, we can't say exactly when, but she was confirmed as alpha by 2023. When the huge KCM clan split in two in 2025, <strong>Bindi</strong>'s side kept the better territory.</p>
+          <p>As matriarch, <strong>Bindi</strong> could simply take food from anyone she likes, but she'd rather hunt for herself. She hunts often, and she's skilled enough to bring down a topi on her own. She's also popular with the clan's youngsters and teens and is often found hanging out with lower-ranking hyenas. <strong>Bindi</strong>'s cubs are named after Indian food: <strong>Naan</strong> and <strong>Roti</strong> (born in 2022), <strong>Papadam</strong> and <strong>Paratha</strong> (born in 2023), and <strong>Quinoa Pulao</strong> and <strong>Pakora</strong> (born in 2024).</p>
+        </div>
+      </button>
+
+      <!-- HYENA 3 -->
+      <button type="button" class="adopt-card">
+        <img src="img/adopt/rsta.jpg" alt="Photo of Rosetta">
+        <div class="adopt-body">
+          <span class="clan-badge">KCM South Clan</span>
+          <h3>Rosetta (RSTA)</h3>
+          <ul class="adopt-facts">
+            <li><strong>Born:</strong> 2015</li>
+            <li><strong>Alpha since:</strong> August 2025</li>
+            <li><strong>Known for:</strong> enjoying the good life</li>
+          </ul>
+          <span class="adopt-more">Read her story &rarr;</span>
+        </div>
+        <div class="adopt-bio">
+          <p><strong>Rosetta</strong>'s rise came with one of the biggest shake-ups we've seen. Around August 2025, the KCM clan, roughly 120 hyenas strong, split in two. <strong>Rosetta</strong>'s group took the southern part of the old territory, and she jumped from 41st in the hierarchy to 1st. Since then, KCM South has taken over the territory of the neighboring Cool Beans clan, pushing them deeper into the reserve.</p>
+          <p><strong>Rosetta</strong> has worn a tracking collar since summer 2026, and it shows that she crosses into Tanzania quite often, most likely to find food. In fact, the Sand River is her favorite beach getaway. At home she leads a tight-knit family that is almost always together, 
+          and she's happy to sit back and enjoy the good life. Her mother is unknown, so <strong>Rosetta</strong> started a prolific family line of her own, named after goat breeds: 
+          <strong>Kiko</strong> and <strong>Payoya</strong> (2021), <strong>Angora</strong> (2022), <strong>Saanen</strong> and <strong>Kalahari Red</strong> (2023), <strong>Boer</strong> and <strong>Toggenburg</strong> (early 2025), and <strong>Myotonic</strong> and <strong>LaMancha</strong> (late 2025).</p>
+        </div>
+      </button>
+
+      <!-- HYENA 4 -->
+      <button type="button" class="adopt-card">
+        <img src="img/adopt/nion.jpeg" alt="Photo of French Onion Soup">
+        <div class="adopt-body">
+          <span class="clan-badge">Serena North Clan</span>
+          <h3>French Onion Soup (NION)</h3>
+          <ul class="adopt-facts">
+            <li><strong>Born:</strong> 2022</li>
+            <li><strong>Alpha since:</strong> Early 2026</li>
+            <li><strong>Known for:</strong> being feisty</li>
+          </ul>
+          <span class="adopt-more">Read her story &rarr;</span>
+        </div>
+        <div class="adopt-bio">
+          <p><strong>French Onion Soup</strong> comes from one of the Mara's most famous dynasties. Her great-grandmother was <a href="#waffles"><strong>Waffles</strong></a>, who climbed from the very bottom of Serena North's hierarchy to become alpha in 2012. <strong>Waffles</strong>' granddaughter <strong>Soup</strong>, <strong>French Onion Soup</strong>'s mother, took over in a peaceful transition around late 2018. When <strong>Soup</strong> went missing in late 2025, any of her four adult daughters could have claimed the throne, but <strong>French Onion Soup</strong> is the only one the others haven't challenged, making her the new matriarch in early 2026 at just four years old.</p>
+          <p>She's a striking hyena with beautiful spot patterns, and her first cub, <strong>Jinx</strong>, was born in 2026 and is doing well. Her cubs will all be named after characters from <em>Arcane</em> and <em>League of Legends</em>.</p>
+        </div>
+      </button>
+
+      <!-- HYENA 5 -->
+      <button type="button" class="adopt-card">
+        <img src="img/adopt/snug.JPG" alt="Photo of Silver Nugget">
+        <div class="adopt-body">
+          <span class="clan-badge">Serena South Clan</span>
+          <h3>Silver Nugget (SNUG)</h3>
+          <ul class="adopt-facts">
+            <li><strong>Born:</strong> 2014</li>
+            <li><strong>Alpha since:</strong> 2018/2019</li>
+            <li><strong>Known for:</strong> surviving a lion attack</li>
+          </ul>
+          <span class="adopt-more">Read her story &rarr;</span>
+        </div>
+        <div class="adopt-bio">
+          <p><strong>Silver Nugget</strong> has led Serena South since around 2018, and she grew up in a turbulent clan. In 2017, a group of females teamed up to overthrow the matriarch at the time, <strong>Java</strong>, and failed. After <strong>Java</strong> died, it was unclear for a while who was in charge, until one morning in 2019 when we watched <strong>Silver Nugget</strong> take down a baby topi. Only her cubs were allowed to eat it, and no one else in the clan dared to approach the carcass.</p>
+          <p>She's big. Really big. The alpha life suits her. She's also tough: she survived a lion attack, and while she was recovering, another female and her grown offspring tried to stir up trouble. <strong>Silver Nugget</strong>'s sister and best friend, <strong>Stardust</strong>, helped stop the coup. Life in Serena South is hard, with tall grass and little food, and only three of her cubs (<strong>Peloridium</strong>, <strong>Issidae</strong>, and <strong>Empress Cicada</strong>) survived to adulthood. Those who made it stuck together: <strong>Silver Nugget</strong>, <strong>Stardust</strong>, <strong>Empress Cicada</strong>, and <strong>Issidae</strong> roamed the territory as a gang, and when four hyenas appeared together in the distance, you knew it was them.</p>
+        </div>
+      </button>
+
+      <!-- HYENA 6 -->
+      <button type="button" class="adopt-card">
+        <img src="img/adopt/infy.jpg" alt="Photo of Infinity">
+        <div class="adopt-body">
+          <span class="clan-badge">Happy Zebra Clan</span>
+          <h3>Infinity (INFY)</h3>
+          <ul class="adopt-facts">
+            <li><strong>Born:</strong> 2018</li>
+            <li><strong>Alpha since:</strong> Spring 2026</li>
+            <li><strong>Known for:</strong> finally displacing PIKE's dynasty</li>
+          </ul>
+          <span class="adopt-more">Read her story &rarr;</span>
+        </div>
+        <div class="adopt-bio">
+          <p><strong>Infinity</strong> is named for the spots on her side, which form an infinity symbol. Her mother didn't have a family naming theme yet, so our team chose mathematical symbols to make room for the name. <strong>Infinity</strong>'s own cubs are named after Super Smash Bros. characters, starting with <strong>Kirby</strong> in 2026.</p>
+          <p>Her path to the top was anything but easy. Happy Zebra has been through years of upheaval since its long-reigning matriarch <strong>Pike</strong>, alpha since 2011, was killed by lions in 2020. When our team returned after the pandemic, many hyenas had badly torn ears from the fights over the top spot. <strong>Pike</strong>'s granddaughter <strong>Why is the Rum Gone?</strong> won with help from her sisters; after <strong>Why is the Rum Gone?</strong> died in 2024, <strong>Pike</strong>'s daughter <strong>Lance</strong> took over, 
+          and when <strong>Lance</strong> went missing in March 2026, <strong>Infinity</strong> stepped up. With support from her sister <strong>Square Root</strong> and her aunt <strong>Andor</strong>, she jumped from 17th to 1st, a huge leap in a clan with only about 22 natal hyena. It's a true underdog story. She grew up low-ranking (we once found her scavenging on a giraffe carcass in South Clan's territory), and her mother raised only two cubs to adulthood, <strong>Infinity</strong> and <strong>Square Root</strong>, but that was all it took. 
+          She had her first cub at seven, after becoming matriarch, and she has been seen mating with, and being very friendly toward, a male named <strong>Frankfort</strong> who spends a lot of time at the communal den. She has long been a team favorite.</p>
+        </div>
+      </button>
+
+    </div>
+
+    <!-- ADOPT A WHOLE CLAN -->
+    <div class="clan-adopt" id="adopt-clan">
+      <img src="img/adopt/clan.JPG" alt="A spotted hyena clan gathered together at the communal den">
+      <div class="clan-body">
+        <p class="section-label">Go Bigger</p>
+        <h3>Adopt a Whole Clan</h3>
+        <p>Can&#8217;t pick just one? Adopt an entire clan and support every hyena in it, from the matriarch down to the newest cubs at the den.</p>
+        <div class="clan-price"><strong>$1,000</strong><span>per clan &middot; 1-year adoption</span></div>
+        <p class="clan-perks-heading">Your clan adoption includes</p>
+        <ul class="impact-list">
+          <li><strong>A personalized digital adoption certificate</strong></li>
+          <li><strong>An introduction to your clan</strong></li>
+          <li><strong>A quarterly clan intel report</strong>: who&#8217;s hanging out with whom, den moves, births, deaths, hierarchy shifts, fights with other predators, and more</li>
+          <li><strong>An end-of-year stats card</strong> for your clan</li>
+          <li><strong>An original painting</strong> of your clan by MHP director Lily Johnson-Ulrich (<a href="img/adopt/lily_example.jpeg" class="painting-link" id="painting-link">see an example</a>)</li>
+        </ul>
+        <p class="terms-note">Intel reports arrive a month or two after the end of each quarter to allow for data processing. You will receive four reports.</p>
+        <label class="clan-select-label" for="clan-select">Choose your clan</label>
+        <div class="clan-checkout">
+          <select id="clan-select">
+            <option value="">Select a clan&hellip;</option>
+            <option value="Talek West">Talek West</option>
+            <option value="KCM North">KCM North</option>
+            <option value="KCM South">KCM South</option>
+            <option value="Serena North">Serena North</option>
+            <option value="Serena South">Serena South</option>
+            <option value="Happy Zebra">Happy Zebra</option>
+          </select>
+          <a href="#" target="_blank" rel="noopener" class="btn-primary" id="clan-adopt-btn">Adopt a Clan</a>
+        </div>
+        <p class="paypal-note" id="clan-paypal-note">Checkout is through PayPal.</p>
+      </div>
+    </div>
+
+    <!-- TAX INFORMATION -->
+    <div class="tax-note" id="adoption-tax-info">
+      <p class="tax-heading">Tax information</p>
+      <p>Your adoption is a tax-deductible donation to the Mara Hyena Project, a 501(c)(3) nonprofit. Digital adoption rewards are thank-you gifts and do not constitute a purchase. Clan adoptions at the $1,000 level include an original painting by MHP director Lily Johnson-Ulrich as a thank-you gift. The fair market value of the painting is estimated at $75. The tax-deductible portion of your donation is $925.</p>
+    </div>
+  </div>
+</section>
+
+<section class="bg-white" id="waffles">
   <div class="section-inner">
     <p class="section-label">GimmeSwag Campaign</p>
-    <h2>Adopt Waffles &mdash; In Plush Form</h2>
+    <h2>Adopt Waffles - In Plush Form</h2>
     <div class="divider"></div>
     <div class="split">
       <img src="img/Waffles.JPG" alt="Waffles, Queen of Serena North Clan plush">
@@ -70,7 +331,7 @@
           <div><strong>$39.99</strong><span>Final price</span></div>
           <div><strong>Funded</strong><span>Campaign status</span></div>
         </div>
-        <p style="font-size:.85rem">Every pledge supported hyena research and conservation in the Maasai Mara. Sign up on the campaign page to be notified the moment our Waffles plushie drops. Ships worldwide.</p>
+        <p style="font-size:.85rem">Every pledge supports hyena research and conservation in the Maasai Mara. Sign up on the campaign page to be notified the moment our Waffles plushie drops. Ships worldwide.</p>
         <div class="hero-actions" style="margin-top:1.25rem">
           <a href="https://www.gimmeswag.com/products/waffles-queen-of-serena-north-clan" target="_blank" rel="noopener" class="btn-primary">Sign Up for Release Updates</a>
         </div>
@@ -79,18 +340,114 @@
   </div>
 </section>
 
-<section class="bg-white" id="adopt">
-  <div class="section-inner">
-    <p class="section-label">Adopt a Hyena</p>
-    <h2>Sponsor a Cub <span class="soon-badge">Coming Soon</span></h2>
-    <div class="divider"></div>
-    <p style="max-width:640px;margin-bottom:1.5rem">Spotted hyena cubs are born into specific clans and carry unique personalities from the start. By sponsoring a cub, you&#8217;ll support their monitoring and receive updates on their development.</p>
-    <div class="coming-soon-panel">
-      <p>Our cub-sponsorship program is launching soon. Our field team is identifying and naming this season&#8217;s cubs now, and full adoption profiles will appear here shortly.</p>
-      <p style="margin-bottom:0">Want to support a specific hyena today? <a href="#waffles">Adopt Waffles in plush form</a> through our current campaign.</p>
-    </div>
+<!-- Popup showing an example of Lily's clan paintings -->
+<dialog class="adopt-dialog painting-dialog" id="painting-dialog" aria-label="Example clan painting">
+  <button type="button" class="dlg-close" aria-label="Close">&times;</button>
+  <img src="img/adopt/lily_example.jpeg" alt="Example of an original acrylic painting by Lily Johnson-Ulrich showing three spotted hyenas resting together against a dark background" loading="lazy">
+  <div class="dlg-body">
+    <p class="painting-caption">An example of the original paintings by MHP director Lily Johnson-Ulrich that clan adopters receive. Each clan adoption comes with its own painting.</p>
   </div>
-</section>
+</dialog>
+
+<!-- Popup shown when a hyena card is clicked (filled in by the script below) -->
+<dialog class="adopt-dialog" id="adopt-dialog" aria-labelledby="dlg-name">
+  <button type="button" class="dlg-close" aria-label="Close">&times;</button>
+  <img id="dlg-img" src="" alt="">
+  <div class="dlg-body">
+    <span class="clan-badge" id="dlg-clan"></span>
+    <h3 id="dlg-name"></h3>
+    <ul class="adopt-facts" id="dlg-facts"></ul>
+    <div class="adopt-bio" id="dlg-bio"></div>
+    <div class="hero-actions" style="margin-top:1.5rem;align-items:center">
+      <a href="#" target="_blank" rel="noopener" class="btn-primary" id="dlg-adopt">Adopt Her</a>
+      <span class="dlg-price">$50 &middot; 1-year adoption &middot; certificate, introduction, quarterly updates &amp; stats card</span>
+    </div>
+    <p class="paypal-note" id="dlg-paypal-note"></p>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  // PayPal donate buttons (hosted buttons from the MHP PayPal account).
+  // The price is set on each button inside PayPal. The link adds an "item_name"
+  // label (which hyena/clan), so each payment record says what was adopted.
+  var HYENA_BUTTON_ID = 'EZH73RWVDW5JG';  // $50 Adopt a Hyena button
+  var CLAN_BUTTON_ID = 'YDKB5F6NZ3X7W';   // $1,000 Adopt a Clan button
+  function paypalLink(buttonId, itemName) {
+    return 'https://www.paypal.com/donate/?' + new URLSearchParams({
+      hosted_button_id: buttonId,
+      item_name: itemName
+    }).toString();
+  }
+
+  // Adopt a whole clan: pick a clan, then go to PayPal
+  var clanSelect = document.getElementById('clan-select');
+  var clanBtn = document.getElementById('clan-adopt-btn');
+  var clanNote = document.getElementById('clan-paypal-note');
+  function updateClan() {
+    var clan = clanSelect.value;
+    if (!clan) {
+      clanBtn.href = '#';
+      clanBtn.textContent = 'Adopt a Clan';
+      clanNote.textContent = 'Checkout is through PayPal.';
+      return;
+    }
+    clanBtn.href = paypalLink(CLAN_BUTTON_ID, 'Adopt a Clan: ' + clan + ' Clan');
+    clanBtn.textContent = 'Adopt ' + clan + ' Clan';
+    clanNote.textContent = 'Checkout is through PayPal. Under “Use this donation for,” please choose ' + clan + ' Clan.';
+  }
+  clanSelect.addEventListener('change', function () {
+    clanSelect.classList.remove('needs-choice');
+    updateClan();
+  });
+  clanBtn.addEventListener('click', function (e) {
+    // Make sure a clan is picked before going to PayPal
+    if (!clanSelect.value) { e.preventDefault(); clanSelect.focus(); clanSelect.classList.add('needs-choice'); }
+  });
+  updateClan();
+
+  // Hyena cards: open the popup with her story and a PayPal adopt button
+  var dlg = document.getElementById('adopt-dialog');
+  document.querySelectorAll('.adopt-card').forEach(function (card) {
+    card.addEventListener('click', function () {
+      var img = card.querySelector('img');
+      var name = card.querySelector('h3').textContent;
+      var clan = card.querySelector('.clan-badge').textContent.replace(/\s*Clan$/, '');
+      var shortName = name.replace(/\s*\(.*\)\s*$/, '');
+      document.getElementById('dlg-img').src = img.src;
+      document.getElementById('dlg-img').alt = img.alt;
+      document.getElementById('dlg-clan').textContent = card.querySelector('.clan-badge').textContent;
+      document.getElementById('dlg-name').textContent = name;
+      document.getElementById('dlg-facts').innerHTML = card.querySelector('.adopt-facts').innerHTML;
+      document.getElementById('dlg-bio').innerHTML = card.querySelector('.adopt-bio').innerHTML;
+      var adoptBtn = document.getElementById('dlg-adopt');
+      adoptBtn.textContent = 'Adopt ' + name;
+      adoptBtn.href = paypalLink(HYENA_BUTTON_ID, 'Adopt a Hyena: ' + name + ', ' + clan + ' Clan');
+      document.getElementById('dlg-paypal-note').textContent =
+        'Checkout is through PayPal. Under “Use this donation for,” please choose ' +
+        shortName + ' of ' + clan + '.';
+      dlg.showModal();
+    });
+  });
+  dlg.querySelector('.dlg-close').addEventListener('click', function () { dlg.close(); });
+  // Close when clicking the dark backdrop outside the popup
+  dlg.addEventListener('click', function (e) {
+    if (e.target === dlg) dlg.close();
+    // Links to other parts of this page (e.g. #waffles) close the popup first
+    var link = e.target.closest('a[href^="#"]');
+    if (link) dlg.close();
+  });
+
+  // Example clan painting popup
+  var paintingDlg = document.getElementById('painting-dialog');
+  document.getElementById('painting-link').addEventListener('click', function (e) {
+    e.preventDefault();
+    paintingDlg.showModal();
+  });
+  paintingDlg.querySelector('.dlg-close').addEventListener('click', function () { paintingDlg.close(); });
+  paintingDlg.addEventListener('click', function (e) { if (e.target === paintingDlg) paintingDlg.close(); });
+})();
+</script>
 
 <footer>
   <div class="footer-inner">
