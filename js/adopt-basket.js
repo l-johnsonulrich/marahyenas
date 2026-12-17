@@ -32,8 +32,8 @@
   'use strict';
 
   var CONFIG = {
-    paypalBusiness: '',
-    sheetEndpoint: '',
+    paypalBusiness: 'S3DDALVP7ZY32',  // 
+    sheetEndpoint: 'https://script.google.com/macros/s/AKfycbxsLfY7Zg1HMXWV4NE0TiQxift30KLTBgco3k8IXm8hdJgnBnREH6dN0Nqf8QuhqePT/exec',    // Google Apps Script web app URL ending in /exec
     hyenaPrice: 50,
     clanPrice: 1000,
     paintingValue: 75,              // fair market value of a clan painting (for the tax note)
