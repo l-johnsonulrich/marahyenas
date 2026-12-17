@@ -37,6 +37,13 @@
     hyenaPrice: 50,
     clanPrice: 1000,
     paintingValue: 75,              // fair market value of a clan painting (for the tax note)
+    // "Cover the processing fee" checkbox in the basket. Set the rate to what
+    // PayPal charges your account (Activity > a donation > fee). 1.99% + $0.49
+    // is PayPal's confirmed-501(c)(3) rate; the standard rate is 2.89% + $0.49.
+    offerFeeCover: true,
+    feePercent: 1.99,
+    feeFixed: 0.49,
+    feeCoverChecked: false,         // true = box starts ticked
     currency: 'USD',
     christmasCutoff: '2026-12-22',  // Christmas note shows until this date
     returnPage: 'completed-adoption.html',
@@ -102,6 +109,8 @@
   try { basket = JSON.parse(localStorage.getItem(STORE)) || []; } catch (e) { basket = []; }
   basket = basket.filter(function (it) { return product(it); });
   function save() { try { localStorage.setItem(STORE, JSON.stringify(basket)); } catch (e) {} }
+  var coverFees = !!CONFIG.feeCoverChecked;
+  try { var cf = localStorage.getItem(STORE + 'Fees'); if (cf !== null) coverFees = cf === '1'; } catch (e) {}
 
   /* ---------------- Helpers ---------------- */
   function $(id) { return document.getElementById(id); }
@@ -110,17 +119,28 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
-  function money(n) { return '$' + Number(n).toLocaleString('en-US'); }
+  function money(n) {
+    n = Math.round(Number(n) * 100) / 100;
+    return '$' + n.toLocaleString('en-US', n % 1 ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : {});
+  }
   function todayISO() { var d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); }
   function prettyDate(iso) {
     var p = iso.split('-');
     return new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
   }
   function clip(s, n) { s = String(s); return s.length > n ? s.slice(0, n - 1) + '\u2026' : s; }
+  // Fee that, added to the gift, leaves the project the full amount after PayPal's cut
+  function feeFor(amount) {
+    if (!amount) return 0;
+    var gross = (amount + CONFIG.feeFixed) / (1 - CONFIG.feePercent / 100);
+    return Math.ceil((gross - amount) * 100) / 100;
+  }
   function totals() {
     var t = 0, clansN = 0;
     basket.forEach(function (it) { var p = product(it); t += p.price; if (p.kind === 'clan') clansN++; });
-    return { total: t, clans: clansN, hyenas: basket.length - clansN, deductible: t - clansN * CONFIG.paintingValue };
+    var feeAmt = feeFor(t), fee = CONFIG.offerFeeCover && coverFees ? feeAmt : 0;
+    return { total: t, fee: fee, feeOffer: feeAmt, grand: Math.round((t + fee) * 100) / 100,
+      clans: clansN, hyenas: basket.length - clansN, deductible: t + fee - clansN * CONFIG.paintingValue };
   }
   function thumb(p) {
     return '<span class="mhpb-initial" aria-hidden="true">' + esc(p.title.charAt(0)) + '</span>' +
@@ -183,6 +203,9 @@
     '.mhpb-total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--border);padding-top:.9rem;font-size:1.05rem}' +
     '.mhpb-total strong{font-family:"EB Garamond",serif;font-size:1.6rem;font-weight:500;color:var(--green-dark)}' +
     '.mhpb-fine{font-size:.78rem;color:var(--text-muted);margin:0}' +
+    '.mhpb-fee{display:flex;gap:.6rem;align-items:flex-start;background:var(--green-pale);border-radius:4px;padding:.75rem .9rem;font-size:.92rem;cursor:pointer;margin:0}' +
+    '.mhpb-fee input{accent-color:var(--green);width:1.1rem;height:1.1rem;margin:.15rem 0 0;flex:none}' +
+    '.mhpb-fee[hidden]{display:none}' +
     '.mhpb-status{font-size:.88rem;margin:0}' +
     '.mhpb-status:empty{display:none}' +
     '.mhpb-status.mhpb-is-err{color:#b3261e}' +
@@ -252,6 +275,7 @@
       '<div class="mhpb-body">' +
         '<ul class="mhpb-items" id="mhpb-items"></ul>' +
         '<p class="mhpb-empty" id="mhpb-empty">No adoptions yet. Choose a queen or a clan to get started.</p>' +
+        '<label class="mhpb-fee" id="mhpb-fee-row" hidden><input type="checkbox" id="mhpb-fee"><span id="mhpb-fee-text"></span></label>' +
         '<div class="mhpb-total"><span>Total donation</span><strong id="mhpb-total">$0</strong></div>' +
         '<p class="mhpb-fine" id="mhpb-deduct"></p>' +
         '<p class="mhpb-status" id="mhpb-status" role="status" aria-live="polite"></p>' +
@@ -425,21 +449,29 @@
       ul.appendChild(li);
     });
     $('mhpb-empty').hidden = basket.length > 0;
-    $('mhpb-total').textContent = money(t.total);
+    $('mhpb-fee-row').hidden = !CONFIG.offerFeeCover || !basket.length;
+    $('mhpb-fee').checked = coverFees;
+    $('mhpb-fee-text').textContent = 'Add ' + money(t.feeOffer) + ' to cover PayPal\u2019s processing fee, so the Mara Hyena Project receives the full ' + money(t.total) + '.';
+    $('mhpb-total').textContent = money(t.grand);
     $('mhpb-deduct').textContent = !basket.length ? '' : t.clans
       ? 'Tax-deductible portion: ' + money(t.deductible) + ' (each clan painting has an estimated value of ' + money(CONFIG.paintingValue) + ').'
       : 'Your full donation is tax-deductible.';
     var pay = $('mhpb-pay');
     pay.disabled = !basket.length || !configured;
-    pay.textContent = basket.length ? 'Donate ' + money(t.total) + ' with PayPal' : 'Donate with PayPal';
+    pay.textContent = basket.length ? 'Donate ' + money(t.grand) + ' with PayPal' : 'Donate with PayPal';
     var bar = $('mhpb-bar');
     bar.hidden = !basket.length;
     var parts = [];
     if (t.hyenas) parts.push(t.hyenas + ' hyena' + (t.hyenas > 1 ? 's' : ''));
     if (t.clans) parts.push(t.clans + ' clan' + (t.clans > 1 ? 's' : ''));
-    $('mhpb-bar-text').innerHTML = 'Your adoptions: <strong>' + esc(parts.join(' + ')) + '</strong> \u00b7 ' + money(t.total);
+    $('mhpb-bar-text').innerHTML = 'Your adoptions: <strong>' + esc(parts.join(' + ')) + '</strong> \u00b7 ' + money(t.grand);
     document.body.style.paddingBottom = basket.length ? (bar.offsetHeight || 64) + 'px' : '';
   }
+  $('mhpb-fee').addEventListener('change', function () {
+    coverFees = this.checked;
+    try { localStorage.setItem(STORE + 'Fees', coverFees ? '1' : '0'); } catch (e) {}
+    render();
+  });
   function openBasket() { setStatus(''); render(); openModal(basketDlg); }
 
   $('mhpb-items').addEventListener('click', function (e) {
@@ -492,6 +524,7 @@
     var body = new URLSearchParams();
     body.append('order_ref', ref);
     body.append('total', String(t.total));
+    body.append('fee_cover', t.fee.toFixed(2));
     body.append('items', JSON.stringify(items));
     body.append('page', location.href.split('#')[0]);
 
@@ -530,9 +563,9 @@
     f.style.display = 'none';
     addField(f, 'cmd', '_donations');
     addField(f, 'business', CONFIG.paypalBusiness);
-    addField(f, 'amount', t.total.toFixed(2));
+    addField(f, 'amount', t.grand.toFixed(2));
     addField(f, 'currency_code', CONFIG.currency);
-    addField(f, 'item_name', clip('Adopt-a-Hyena: ' + summary + ' (order ' + ref + ')', 127));
+    addField(f, 'item_name', clip('Adopt-a-Hyena: ' + summary + (t.fee ? ' + fee cover' : '') + ' (order ' + ref + ')', 127));
     addField(f, 'item_number', ref);
     addField(f, 'custom', backup);
     addField(f, 'no_note', '1');
